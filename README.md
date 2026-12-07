@@ -1,0 +1,97 @@
+<div align="center">
+
+<h1>Backlog de Jogos</h1>
+
+<p>API para organizar o backlog de jogos: o que quero jogar, o que estou jogando e o que já zerei.<br/>
+Projeto de estudo de back-end com Node.js e Express, construído passo a passo.</p>
+
+<p>
+  <img src="https://img.shields.io/badge/status-em%20desenvolvimento-yellow?style=for-the-badge" alt="Status" />
+  <img src="https://img.shields.io/github/last-commit/gabrielfernandesdelara/backlog-jogos?style=for-the-badge&label=%C3%BAltimo%20commit" alt="Último commit" />
+</p>
+
+</div>
+
+---
+
+<details>
+  <summary><strong>Sumário</strong></summary>
+
+- [Sobre o projeto](#sobre-o-projeto)
+- [Tecnologias](#tecnologias)
+- [Como rodar localmente](#como-rodar-localmente)
+- [Estrutura de pastas](#estrutura-de-pastas)
+- [Roadmap](#roadmap)
+- [Autor](#autor)
+
+</details>
+
+## Sobre o projeto
+
+Projeto que estou fazendo para estudar back-end com Node.js. É a minha primeira API: já trabalho com HTML, CSS e JavaScript no front-end e quis aprender como funciona o outro lado.
+
+A ideia é uma API simples para guardar os jogos que quero jogar, que estou jogando e que já zerei, com plataforma e nota. Vou construindo aos poucos e o andamento fica no [Roadmap](#roadmap).
+
+## Tecnologias
+
+<p>
+  <img src="https://img.shields.io/badge/Node.js-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js" />
+  <img src="https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express" />
+</p>
+
+| Tecnologia | Uso |
+|---|---|
+| Node.js | Ambiente que executa o JavaScript no servidor |
+| Express 5 | Framework para o servidor HTTP e as rotas da API (instalado, em implementação) |
+
+## Como rodar localmente
+
+Pré-requisito: [Node.js](https://nodejs.org/) 22 ou superior (o script `dev` usa a flag `--watch`).
+
+```bash
+# 1. Clone o repositório
+git clone https://github.com/gabrielfernandesdelara/backlog-jogos.git
+
+# 2. Entre na pasta
+cd backlog-jogos
+
+# 3. Instale as dependências
+npm install
+
+# 4. Rode em modo de desenvolvimento (reinicia sozinho ao salvar)
+npm run dev
+```
+
+## Estrutura de pastas
+
+```
+backlog-jogos/
+├── index.js            # Ponto de entrada da aplicação
+├── package.json        # Dados do projeto, scripts e dependências
+├── package-lock.json   # Versões exatas das dependências instaladas
+├── README.md           # Este arquivo
+└── .gitignore          # Arquivos fora do versionamento (node_modules, .env)
+```
+
+## Roadmap
+
+- [x] Configuração inicial do projeto (npm, script `dev` com `--watch`, Git)
+- [ ] Servidor Express
+- [ ] Rotas para listar, ver, criar, editar e remover jogos
+- [ ] Filtro da listagem por status
+- [ ] Validação dos dados com status HTTP corretos
+- [ ] Middleware próprio de log das requisições
+- [ ] Variáveis de ambiente com `.env`
+- [ ] Persistência em banco SQLite
+- [ ] Cadastro e login com senha criptografada e JWT
+
+## Autor
+
+<p>
+  Desenvolvido por <strong>Gabriel Fernandes de Lara</strong>
+</p>
+
+<p>
+  <a href="https://www.linkedin.com/in/gabrielfernandesdelara/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+  <a href="https://github.com/gabrielfernandesdelara"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
+</p>
