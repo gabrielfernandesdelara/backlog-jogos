@@ -1,5 +1,6 @@
+### Games JSON API list
 GET http://localhost:3000/games
-###
+### Game ID JSON API
 GET http://localhost:3000/games/2
-###
+### Game ID JSON API with invalid ID
 GET http://localhost:3000/games/abc
