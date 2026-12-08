@@ -16,6 +16,16 @@ app.get('/games', (req, res) => {
   res.json(games);
 });
 
+app.get('/games/:id', (req, res) => {
+  const gameId = parseInt(req.params.id);
+  const gameFind = games.find(game => game.id === gameId);
+  if (gameFind) {
+    res.json(gameFind);
+  } else {
+    res.status(404).json({ error: 'Game not found' });
+  }
+});
+
 app.listen(port, () => {
   console.log(`Server is running on port ${port}`);
 });
