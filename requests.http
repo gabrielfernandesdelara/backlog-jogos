@@ -4,13 +4,15 @@ GET http://localhost:3000/games
 GET http://localhost:3000/games/2
 ### Game ID JSON API with invalid ID
 GET http://localhost:3000/games/abc
-###
+### Game add
 POST http://localhost:3000/games
 Content-Type: application/json
 
 { "name": "Hollow Knight" }
-###
+### Game update
 PATCH http://localhost:3000/games/2
 Content-Type: application/json
 
 { "status": "finished" }
+### Game delete
+DELETE http://localhost:3000/games/2
