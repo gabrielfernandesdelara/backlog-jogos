@@ -36,6 +36,16 @@ app.post('/games', (req, res) => {
   res.status(201).json(newGame);
 });
 
+app.patch('/games/:id', (req, res) => {
+  const gameId = parseInt(req.params.id);
+  const gameFind = games.find(game => game.id === gameId);
+  if (!gameFind) {
+    return res.status(404).json({error: 'Game not found'})
+  };
+  Object.assign(gameFind, req.body);
+  res.json(gameFind);
+});
+
 app.listen(port, () => {
   console.log(`Server is running on port ${port}`);
 });

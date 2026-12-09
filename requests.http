@@ -9,3 +9,8 @@ POST http://localhost:3000/games
 Content-Type: application/json
 
 { "name": "Hollow Knight" }
+###
+PATCH http://localhost:3000/games/2
+Content-Type: application/json
+
+{ "status": "finished" }
