@@ -34,6 +34,9 @@ router.post('/', (req, res) => {
 
 router.patch('/:id', (req, res) => {
   const gameId = parseInt(req.params.id);
+  if (Number.isNaN(gameId)){
+    return res.status(400).json({error: 'Invalid ID'});
+  }
   const gameFind = games.find(game => game.id === gameId);
   if (!gameFind) {
     return res.status(404).json({error: 'Game not found'})
@@ -44,6 +47,9 @@ router.patch('/:id', (req, res) => {
 
 router.delete('/:id', (req, res) => {
   const gameId = parseInt(req.params.id);
+  if (Number.isNaN(gameId)){
+    return res.status(400).json({error: 'Invalid ID'});
+  }
   const gameFind = games.find(game => game.id === gameId);
   if (!gameFind) {
     return res.status(404).json({error: 'Game not found'})

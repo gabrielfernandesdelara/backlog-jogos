@@ -16,3 +16,11 @@ Content-Type: application/json
 { "status": "finished" }
 ### Game delete
 DELETE http://localhost:3000/games/2
+### Update with invalid id
+PATCH http://localhost:3000/games/abc
+Content-Type: application/json
+
+{ "status": "playing" }
+
+### Delete with invalid id
+DELETE http://localhost:3000/games/abc
