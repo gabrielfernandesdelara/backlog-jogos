@@ -77,7 +77,7 @@ backlog-jogos/
 
 - [x] Configuração inicial do projeto (npm, script `dev` com `--watch`, Git)
 - [x] Servidor Express
-- [ ] Rotas para listar, ver, criar, editar e remover jogos
+- [x] Rotas para listar, ver, criar, editar e remover jogos
 - [ ] Filtro da listagem por status
 - [ ] Validação dos dados com status HTTP corretos
 - [ ] Middleware próprio de log das requisições
