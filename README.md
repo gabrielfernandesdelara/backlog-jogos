@@ -70,7 +70,7 @@ backlog-jogos/
 │   ├── index.js        # Ponto de entrada da aplicação
 │   └── routes/
 │       └── games.js    # Rotas do CRUD de jogos
-├── request.http        # Requisições para testar a API (REST Client)            
+├── requests.http        # Requisições para testar a API (REST Client)            
 ├── package.json        # Dados do projeto, scripts e dependências
 ├── package-lock.json   # Versões exatas das dependências instaladas
 ├── README.md           # Este arquivo

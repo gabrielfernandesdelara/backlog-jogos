@@ -13,6 +13,9 @@ router.get('/', (req, res) => {
 
 router.get('/:id', (req, res) => {
   const gameId = parseInt(req.params.id);
+  if (Number.isNaN(gameId)){
+    return res.status(400).json({error: 'Invalid ID'});
+  }
   const gameFind = games.find(game => game.id === gameId);
   if (gameFind) {
     res.json(gameFind);
