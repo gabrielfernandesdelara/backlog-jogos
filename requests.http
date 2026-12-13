@@ -24,3 +24,8 @@ Content-Type: application/json
 
 ### Delete with invalid id
 DELETE http://localhost:3000/games/abc
+### Create without name
+POST http://localhost:3000/games
+Content-Type: application/json
+
+{ "platform": "PC" }

@@ -25,6 +25,9 @@ router.get('/:id', (req, res) => {
 });
 
 router.post('/', (req, res) => {
+  if (!req.body.name) {
+    return res.status(400).json({error: 'Name is required'});
+  }
   const maxId = Math.max(0, ...games.map(game => game.id));
   const newId = maxId + 1;
   const newGame = { ...req.body, id: newId };
