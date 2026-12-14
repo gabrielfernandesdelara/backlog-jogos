@@ -1,18 +1,30 @@
 import { Router } from "express";
 
 const router = Router();
+const validStatus = ['to-play', 'finished', 'playing'];
 let games = [
   { id: 1, name: 'The Legend of Zelda: Breath of the Wild', platform: 'Nintendo Switch', status: 'finished', rating: 9.5, genre: 'action-adventure' },
   { id: 2, name: 'Super Mario Odyssey', platform: 'Nintendo Switch', status: 'to-play', rating: null, genre: 'platform' },
   { id: 3, name: 'Red Dead Redemption 2', platform: 'PlayStation 4', status: 'playing', rating: 9.0, genre: 'action-adventure' }
 ];
 
+// GET /games
+// Retorna 200 e o acesso do Json com toda a lista de jogos
 router.get('/', (req, res) => {
   res.json(games);
 });
 
+// GET /games/:id
+// Recebe a solicitação de acessar um ID especifico do backlog 
+// Retorna 200 com o Json do game encontrado
+// Retorna 404 se não existe o ID
+// Retorna 400 se receber letras em vez de número
 router.get('/:id', (req, res) => {
   const gameId = parseInt(req.params.id);
+  if (Number.isNaN(gameId)){
+    return res.status(400).json({error: 'Invalid ID'});
+  }
+  // Procura o ID em games e compara com o gameID
   const gameFind = games.find(game => game.id === gameId);
   if (gameFind) {
     res.json(gameFind);
@@ -21,7 +33,19 @@ router.get('/:id', (req, res) => {
   }
 });
 
+// POST /games
+// Cadastro de um jogo novo
+// Recebe: no corpo todos os dados para criação de um novo jogo: name (obrigatório), status (opicional). Um novo ID é gerado pegando o ID mais alto + 1
+// Retorna 400 para casos onde o request está sem nome ou com status invalido
+// Retorna 201 para quando o jogo é adicionado
 router.post('/', (req, res) => {
+  if (!req.body.name) {
+    return res.status(400).json({error: 'Name is required'});
+  }
+  // Retorna 400 se o status veio no corpo é diferente de undefined e não está na lista de status
+  if (req.body.status !== undefined && !validStatus.includes(req.body.status)){
+    return res.status(400).json({error: 'Invalid status'});
+  }
   const maxId = Math.max(0, ...games.map(game => game.id));
   const newId = maxId + 1;
   const newGame = { ...req.body, id: newId };
@@ -29,22 +53,48 @@ router.post('/', (req, res) => {
   res.status(201).json(newGame);
 });
 
+// PATCH /games/:id
+// Atualiza uma informação existente
+// Recebe: o ID na URL e, no corpo, só os campos que quer mudar, ignorando o ID (os outros ficam iguais).
+// Retorna 400 se receber letras em vez de número ou com status invalido
+// Retorna 404 se não existe o ID
+// Retorna 200 quando o jogo é atualizado
 router.patch('/:id', (req, res) => {
   const gameId = parseInt(req.params.id);
+  if (Number.isNaN(gameId)){
+    return res.status(400).json({error: 'Invalid ID'});
+  }
+  // Retorna 400 se o status veio no corpo é diferente de undefined e não está na lista de status
+  if (req.body.status !== undefined && !validStatus.includes(req.body.status)) {
+    return res.status(400).json({error: 'Invalid status'});
+  }
+  // Procura o ID em games e compara com o gameID
   const gameFind = games.find(game => game.id === gameId);
   if (!gameFind) {
     return res.status(404).json({error: 'Game not found'})
   };
-  Object.assign(gameFind, req.body);
+  // Separa o ID das demais opções de atualização, não deixando o ID ser mudado
+  const { id, ...others } = req.body;
+  Object.assign(gameFind, others);
   res.json(gameFind);
 });
 
+// DELETE /games/:id
+// Recebe: o ID na URL, ao qual vai ser deletado.
+// Retorna 400 se receber letras em vez de número
+// Retorna 404 se não existir o ID
+// Retorna 204 sem corpo quando o jogo é deletado
 router.delete('/:id', (req, res) => {
   const gameId = parseInt(req.params.id);
+  if (Number.isNaN(gameId)){
+    return res.status(400).json({error: 'Invalid ID'});
+  }
+  // Procura o ID em games e compara com o gameID
   const gameFind = games.find(game => game.id === gameId);
   if (!gameFind) {
     return res.status(404).json({error: 'Game not found'})
   }
+  // Filtra a lista ficando com todos os games menos o ID selecionado
   games = games.filter(gameFind => gameFind.id !== gameId);
   res.status(204).end();
 });

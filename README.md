@@ -66,7 +66,11 @@ npm run dev
 
 ```
 backlog-jogos/
-├── index.js            # Ponto de entrada da aplicação
+├── src/
+│   ├── index.js        # Ponto de entrada da aplicação
+│   └── routes/
+│       └── games.js    # Rotas do CRUD de jogos
+├── requests.http        # Requisições para testar a API (REST Client)            
 ├── package.json        # Dados do projeto, scripts e dependências
 ├── package-lock.json   # Versões exatas das dependências instaladas
 ├── README.md           # Este arquivo
@@ -77,9 +81,9 @@ backlog-jogos/
 
 - [x] Configuração inicial do projeto (npm, script `dev` com `--watch`, Git)
 - [x] Servidor Express
-- [ ] Rotas para listar, ver, criar, editar e remover jogos
+- [x] Rotas para listar, ver, criar, editar e remover jogos
+- [x] Validação dos dados com status HTTP corretos
 - [ ] Filtro da listagem por status
-- [ ] Validação dos dados com status HTTP corretos
 - [ ] Middleware próprio de log das requisições
 - [ ] Variáveis de ambiente com `.env`
 - [ ] Persistência em banco SQLite
