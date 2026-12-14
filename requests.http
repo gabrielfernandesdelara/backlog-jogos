@@ -29,3 +29,8 @@ POST http://localhost:3000/games
 Content-Type: application/json
 
 { "platform": "PC" }
+### Create with invalid status
+POST http://localhost:3000/games
+Content-Type: application/json
+
+{ "name": "Celeste", "status": "banana" }
