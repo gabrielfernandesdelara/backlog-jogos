@@ -40,3 +40,9 @@ POST http://localhost:3000/games
 Content-Type: application/json
 
 { "name": "Celeste", "status": "banana" }
+
+### Update with invalid status
+PATCH http://localhost:3000/games/2
+Content-Type: application/json
+
+{ "status": "banana" }

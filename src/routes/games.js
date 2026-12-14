@@ -42,6 +42,7 @@ router.post('/', (req, res) => {
   if (!req.body.name) {
     return res.status(400).json({error: 'Name is required'});
   }
+  // Retorna 400 se o status veio no corpo é diferente de undefined e não está na lista de status
   if (req.body.status !== undefined && !validStatus.includes(req.body.status)){
     return res.status(400).json({error: 'Invalid status'});
   }
@@ -55,13 +56,17 @@ router.post('/', (req, res) => {
 // PATCH /games/:id
 // Atualiza uma informação existente
 // Recebe: o ID na URL e, no corpo, só os campos que quer mudar (os outros ficam iguais).
-// Retorna 400 se receber letras em vez de número
+// Retorna 400 se receber letras em vez de número ou com status invalido
 // Retorna 404 se não existe o ID
 // Retorna 200 quando o jogo é atualizado
 router.patch('/:id', (req, res) => {
   const gameId = parseInt(req.params.id);
   if (Number.isNaN(gameId)){
     return res.status(400).json({error: 'Invalid ID'});
+  }
+  // Retorna 400 se o status veio no corpo é diferente de undefined e não está na lista de status
+  if (req.body.status !== undefined && !validStatus.includes(req.body.status)) {
+    return res.status(400).json({error: 'Invalid status'});
   }
   // Procura o ID em games e compara com o gameID
   const gameFind = games.find(game => game.id === gameId);
