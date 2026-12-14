@@ -46,3 +46,9 @@ PATCH http://localhost:3000/games/2
 Content-Type: application/json
 
 { "status": "banana" }
+
+### Update trying to change the id
+PATCH http://localhost:3000/games/2
+Content-Type: application/json
+
+{ "id": 99 }

@@ -55,7 +55,7 @@ router.post('/', (req, res) => {
 
 // PATCH /games/:id
 // Atualiza uma informação existente
-// Recebe: o ID na URL e, no corpo, só os campos que quer mudar (os outros ficam iguais).
+// Recebe: o ID na URL e, no corpo, só os campos que quer mudar, ignorando o ID (os outros ficam iguais).
 // Retorna 400 se receber letras em vez de número ou com status invalido
 // Retorna 404 se não existe o ID
 // Retorna 200 quando o jogo é atualizado
@@ -73,7 +73,9 @@ router.patch('/:id', (req, res) => {
   if (!gameFind) {
     return res.status(404).json({error: 'Game not found'})
   };
-  Object.assign(gameFind, req.body);
+  // Separa o ID das demais opções de atualização, não deixando o ID ser mudado
+  const { id, ...others } = req.body;
+  Object.assign(gameFind, others);
   res.json(gameFind);
 });
 
