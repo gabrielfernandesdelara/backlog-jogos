@@ -84,7 +84,7 @@ backlog-jogos/
 - [x] Rotas para listar, ver, criar, editar e remover jogos
 - [x] Validação dos dados com status HTTP corretos
 - [x] Filtro da listagem por status
-- [ ] Middleware próprio de log das requisições
+- [x] Middleware próprio de log das requisições
 - [ ] Variáveis de ambiente com `.env`
 - [ ] Persistência em banco SQLite
 - [ ] Cadastro e login com senha criptografada e JWT
