@@ -68,9 +68,11 @@ npm run dev
 backlog-jogos/
 ├── src/
 │   ├── index.js        # Ponto de entrada da aplicação
+│   ├── middlewares/
+│   │   └── logger.js   # Middleware que mostra cada requisição no terminal
 │   └── routes/
 │       └── games.js    # Rotas do CRUD de jogos
-├── requests.http        # Requisições para testar a API (REST Client)            
+├── requests.http       # Requisições para testar a API (REST Client)            
 ├── package.json        # Dados do projeto, scripts e dependências
 ├── package-lock.json   # Versões exatas das dependências instaladas
 ├── README.md           # Este arquivo

@@ -1,10 +1,13 @@
 import express from "express";
 import gamesRouter from './routes/games.js';
+import logger from './middlewares/logger.js';
 
 const app = express();
 const port = process.env.PORT || 3000;
 
 app.use(express.json());
+// Middlewares => porteiro da API
+app.use(logger);
 app.use('/games', gamesRouter);
 
 app.get('/', (req, res) => {
