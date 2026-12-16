@@ -83,7 +83,7 @@ backlog-jogos/
 - [x] Servidor Express
 - [x] Rotas para listar, ver, criar, editar e remover jogos
 - [x] Validação dos dados com status HTTP corretos
-- [ ] Filtro da listagem por status
+- [x] Filtro da listagem por status
 - [ ] Middleware próprio de log das requisições
 - [ ] Variáveis de ambiente com `.env`
 - [ ] Persistência em banco SQLite

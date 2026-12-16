@@ -9,8 +9,13 @@ let games = [
 ];
 
 // GET /games
-// Retorna 200 e o acesso do Json com toda a lista de jogos
+// Retorna 200 e o acesso do Json com toda a lista de jogos ou só os do status especifico
 router.get('/', (req, res) => {
+  // query = como você quer o caminho
+  const { status } = req.query;
+  if (status) {
+    return res.json(games.filter(game => game.status === status));
+  }
   res.json(games);
 });
 
