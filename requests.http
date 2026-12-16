@@ -52,3 +52,9 @@ PATCH http://localhost:3000/games/2
 Content-Type: application/json
 
 { "id": 99 }
+
+### List by status
+GET http://localhost:3000/games?status=playing
+
+### List by another status
+GET http://localhost:3000/games?status=to-play
