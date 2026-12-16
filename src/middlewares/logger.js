@@ -1,6 +1,8 @@
 const logger = (req, res, next) => {
     const time = new Date().toLocaleTimeString('pt-BR');
-    console.log(`${time} ${req.method} ${req.url}`);
+    res.on('finish', () => {
+        console.log(`${time} ${req.method} ${req.url} ${res.statusCode}`);
+    });
     next();
 };
 
