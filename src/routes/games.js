@@ -15,9 +15,9 @@ router.get('/', (req, res) => {
   // query = como você quer o caminho
   const { status } = req.query;
   if (status) {
-    return res.json(games.filter(game => game.status === status));
+    return res.json(db.prepare('SELECT * FROM games WHERE status = ?').all(status));
   }
-  res.json(games);
+  res.json(db.prepare('SELECT * FROM games').all());
 });
 
 // GET /games/:id
