@@ -31,7 +31,7 @@ router.get('/:id', (req, res) => {
     return res.status(400).json({error: 'Invalid ID'});
   }
   // Procura o ID em games e compara com o gameID
-  const gameFind = games.find(game => game.id === gameId);
+  const gameFind = db.prepare('SELECT * FROM games WHERE id = ?').get(gameId);
   if (gameFind) {
     res.json(gameFind);
   } else {
