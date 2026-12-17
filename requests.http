@@ -1,60 +1,65 @@
+@baseUrl = http://localhost:3001
+
 ### Games JSON API list
-GET http://localhost:3000/games
+GET {{baseUrl}}/games
 
 ### Game ID JSON API
-GET http://localhost:3000/games/2
+GET {{baseUrl}}/games/2
 
 ### Game ID JSON API with invalid ID
-GET http://localhost:3000/games/abc
+GET {{baseUrl}}/games/abc
 
 ### Game add
-POST http://localhost:3000/games
+POST {{baseUrl}}/games
 Content-Type: application/json
 
 { "name": "Hollow Knight" }
 ### Game update
-PATCH http://localhost:3000/games/2
+PATCH {{baseUrl}}/games/2
 Content-Type: application/json
 
 { "status": "finished" }
 ### Game delete
-DELETE http://localhost:3000/games/2
+DELETE {{baseUrl}}/games/2
 
 ### Update with invalid id
-PATCH http://localhost:3000/games/abc
+PATCH {{baseUrl}}/games/abc
 Content-Type: application/json
 
 { "status": "playing" }
 
 ### Delete with invalid id
-DELETE http://localhost:3000/games/abc
+DELETE {{baseUrl}}/games/abc
 
 ### Create without name
-POST http://localhost:3000/games
+POST {{baseUrl}}/games
 Content-Type: application/json
 
 { "platform": "PC" }
 
 ### Create with invalid status
-POST http://localhost:3000/games
+POST {{baseUrl}}/games
 Content-Type: application/json
 
 { "name": "Celeste", "status": "banana" }
 
 ### Update with invalid status
-PATCH http://localhost:3000/games/2
+PATCH {{baseUrl}}/games/2
 Content-Type: application/json
 
 { "status": "banana" }
 
 ### Update trying to change the id
-PATCH http://localhost:3000/games/2
+PATCH {{baseUrl}}/games/2
 Content-Type: application/json
 
 { "id": 99 }
 
 ### List by status
-GET http://localhost:3000/games?status=playing
+GET {{baseUrl}}/games?status=playing
 
 ### List by another status
-GET http://localhost:3000/games?status=to-play
+GET {{baseUrl}}/games?status=to-play
+
+### Exemplo
+GET {{baseUrl}}/livros
