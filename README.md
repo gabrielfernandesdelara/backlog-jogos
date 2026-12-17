@@ -42,7 +42,7 @@ A ideia é uma API simples para guardar os jogos que quero jogar, que estou joga
 | Tecnologia | Uso |
 |---|---|
 | Node.js | Ambiente que executa o JavaScript no servidor |
-| Express 5 | Framework para o servidor HTTP e as rotas da API (instalado, em implementação) |
+| Express 5 | Framework para o servidor HTTP e as rotas da API |
 
 ## Como rodar localmente
 
@@ -58,7 +58,10 @@ cd backlog-jogos
 # 3. Instale as dependências
 npm install
 
-# 4. Rode em modo de desenvolvimento (reinicia sozinho ao salvar)
+# 4. Crie o arquivo .env a partir do modelo (ajuste os valores se quiser)
+cp .env.example .env
+
+# 5. Rode em modo de desenvolvimento (reinicia sozinho ao salvar)
 npm run dev
 ```
 
@@ -75,8 +78,9 @@ backlog-jogos/
 ├── requests.http       # Requisições para testar a API (REST Client)            
 ├── package.json        # Dados do projeto, scripts e dependências
 ├── package-lock.json   # Versões exatas das dependências instaladas
-├── README.md           # Este arquivo
-└── .gitignore          # Arquivos fora do versionamento (node_modules, .env)
+├── README.md           # Documentação do projeto
+├── .gitignore          # Arquivos fora do versionamento (node_modules, .env)
+└── .env.example        # Modelo das variáveis de ambiente (copiar para .env)
 ```
 
 ## Roadmap
@@ -87,7 +91,7 @@ backlog-jogos/
 - [x] Validação dos dados com status HTTP corretos
 - [x] Filtro da listagem por status
 - [x] Middleware próprio de log das requisições
-- [ ] Variáveis de ambiente com `.env`
+- [x] Variáveis de ambiente com `.env`
 - [ ] Persistência em banco SQLite
 - [ ] Cadastro e login com senha criptografada e JWT
 
