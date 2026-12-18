@@ -1,6 +1,7 @@
 import { Router } from "express";
 import db from "../database.js";
 import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
 
 const router = Router();
 
@@ -37,7 +38,8 @@ router.post('/login', async (req, res) => {
     if (!conference) {
         return res.status(401).json({error: 'Invalid email or password'})
     }
-    res.json({message: 'Login ok'})
+    const token = jwt.sign({ id: emailCheck.id }, process.env.JWT_SECRET, { expiresIn: '1h'});
+    res.json({token});
 });
 
 export default router;
