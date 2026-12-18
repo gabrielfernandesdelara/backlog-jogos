@@ -45,6 +45,7 @@ router.get('/:id', (req, res) => {
 // Retorna 400 para casos onde o request está sem nome, plataforma, genero ou com status invalido
 // Retorna 201 para quando o jogo é adicionado
 router.post('/', (req, res) => {
+  const { name, platform, status, rating, genre } = req.body;
   if (!req.body.name) {
     return res.status(400).json({error: 'Name is required'});
   }
@@ -58,10 +59,8 @@ router.post('/', (req, res) => {
   if (req.body.status !== undefined && !validStatus.includes(req.body.status)){
     return res.status(400).json({error: 'Invalid status'});
   }
-  const maxId = Math.max(0, ...games.map(game => game.id));
-  const newId = maxId + 1;
-  const newGame = { ...req.body, id: newId };
-  games.push(newGame);
+  const result = db.prepare('INSERT INTO games (name, platform, status, rating, genre) VALUES (?, ?, ?, ?, ?)').run( name, platform, status ?? null, rating ?? null, genre ?? null);
+  const newGame = db.prepare('SELECT * FROM games WHERE id = ?').get(result.lastInsertRowid);
   res.status(201).json(newGame);
 });
 
