@@ -111,12 +111,12 @@ router.delete('/:id', (req, res) => {
     return res.status(400).json({error: 'Invalid ID'});
   }
   // Procura o ID em games e compara com o gameID
-  const gameFind = games.find(game => game.id === gameId);
+  const gameFind = db.prepare('SELECT * FROM games WHERE id = ?').get(gameId);
   if (!gameFind) {
     return res.status(404).json({error: 'Game not found'})
   }
   // Filtra a lista ficando com todos os games menos o ID selecionado
-  games = games.filter(gameFind => gameFind.id !== gameId);
+  db.prepare('DELETE FROM games WHERE id = ?').run(gameId);
   res.status(204).end();
 });
 

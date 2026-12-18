@@ -69,3 +69,6 @@ PATCH {{baseUrl}}/games/2
 Content-Type: application/json
 
 { "platform": "" }
+
+### Delete game id 4
+DELETE {{baseUrl}}/games/4
