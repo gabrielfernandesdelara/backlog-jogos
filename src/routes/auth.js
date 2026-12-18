@@ -21,4 +21,23 @@ router.post('/register', async (req, res) => {
     res.status(201).json({ id: result.lastInsertRowid, email });
 });
 
+router.post('/login', async (req, res) => {
+    const { email, password } = req.body
+    if (!req.body.email) {
+        return res.status(400).json({error: 'Email is required'})
+    }
+    if (!req.body.password) {
+        return res.status(400).json({error: 'Password is required'})
+    }
+    const emailCheck = db.prepare('SELECT * FROM users WHERE email = ?').get(email);
+    if (!emailCheck) {
+        return res.status(401).json({error: 'Invalid email or password'})
+    }
+    const conference = await bcrypt.compare(password, emailCheck.password);
+    if (!conference) {
+        return res.status(401).json({error: 'Invalid email or password'})
+    }
+    res.json({message: 'Login ok'})
+});
+
 export default router;
