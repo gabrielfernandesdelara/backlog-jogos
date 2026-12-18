@@ -37,16 +37,18 @@ A ideia é uma API simples para guardar os jogos que quero jogar, que estou joga
 <p>
   <img src="https://img.shields.io/badge/Node.js-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js" />
   <img src="https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express" />
+  <img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite" />
 </p>
 
 | Tecnologia | Uso |
 |---|---|
 | Node.js | Ambiente que executa o JavaScript no servidor |
 | Express 5 | Framework para o servidor HTTP e as rotas da API |
+| SQLite (`node:sqlite`) | Banco de dados em arquivo, usando o módulo nativo do Node (sem instalar pacote) |
 
 ## Como rodar localmente
 
-Pré-requisito: [Node.js](https://nodejs.org/) 22 ou superior (o script `dev` usa a flag `--watch`).
+Pré-requisito: [Node.js](https://nodejs.org/) 22.13 ou superior (o projeto usa o módulo nativo `node:sqlite`).
 
 ```bash
 # 1. Clone o repositório
@@ -64,6 +66,7 @@ cp .env.example .env
 # 5. Rode em modo de desenvolvimento (reinicia sozinho ao salvar)
 npm run dev
 ```
+Na primeira vez que o servidor roda, o arquivo `backlog.db` é criado sozinho na raiz do projeto, com a tabela `games` vazia. Para ter jogos, cadastre pelo `POST /games` (tem exemplos no `requests.http`).
 
 ## Estrutura de pastas
 
@@ -71,6 +74,7 @@ npm run dev
 backlog-jogos/
 ├── src/
 │   ├── index.js        # Ponto de entrada da aplicação
+│   ├── database.js     # Conexão com o SQLite e criação da tabela games
 │   ├── middlewares/
 │   │   └── logger.js   # Middleware que mostra cada requisição no terminal
 │   └── routes/
@@ -79,7 +83,7 @@ backlog-jogos/
 ├── package.json        # Dados do projeto, scripts e dependências
 ├── package-lock.json   # Versões exatas das dependências instaladas
 ├── README.md           # Documentação do projeto
-├── .gitignore          # Arquivos fora do versionamento (node_modules, .env)
+├── .gitignore          # Arquivos fora do versionamento (node_modules, .env, banco .db)
 └── .env.example        # Modelo das variáveis de ambiente (copiar para .env)
 ```
 
@@ -92,7 +96,7 @@ backlog-jogos/
 - [x] Filtro da listagem por status
 - [x] Middleware próprio de log das requisições
 - [x] Variáveis de ambiente com `.env`
-- [ ] Persistência em banco SQLite
+- [x] Persistência em banco SQLite
 - [ ] Cadastro e login com senha criptografada e JWT
 
 ## Autor
