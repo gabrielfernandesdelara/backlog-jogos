@@ -89,14 +89,15 @@ router.patch('/:id', (req, res) => {
     return res.status(400).json({error: 'Genre is required'})
   }
   // Procura o ID em games e compara com o gameID
-  const gameFind = games.find(game => game.id === gameId);
+  const gameFind = db.prepare('SELECT * FROM games WHERE id = ?').get(gameId);
   if (!gameFind) {
     return res.status(404).json({error: 'Game not found'})
   };
   // Separa o ID das demais opções de atualização, não deixando o ID ser mudado
   const { id, ...others } = req.body;
-  Object.assign(gameFind, others);
-  res.json(gameFind);
+  const update = { ...gameFind, ...others };
+  db.prepare('UPDATE games SET name = ?, platform = ?, status = ?, rating = ?, genre = ? WHERE id = ?').run(update.name, update.platform, update.status, update.rating, update.genre, gameId);
+  res.json(update);
 });
 
 // DELETE /games/:id
