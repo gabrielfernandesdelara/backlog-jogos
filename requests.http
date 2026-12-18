@@ -13,7 +13,7 @@ GET {{baseUrl}}/games/abc
 POST {{baseUrl}}/games
 Content-Type: application/json
 
-{ "name": "Hollow Knight" }
+{ "name": "Hollow Knight", "platform": "PC", "genre": "metroidvania" }
 ### Game update
 PATCH {{baseUrl}}/games/2
 Content-Type: application/json
@@ -63,3 +63,12 @@ GET {{baseUrl}}/games?status=to-play
 
 ### Exemplo
 GET {{baseUrl}}/livros
+
+### Update with empty platform
+PATCH {{baseUrl}}/games/2
+Content-Type: application/json
+
+{ "platform": "" }
+
+### Delete game id 4
+DELETE {{baseUrl}}/games/4

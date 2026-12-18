@@ -1,0 +1,16 @@
+import { DatabaseSync } from 'node:sqlite';
+
+const db = new DatabaseSync('backlog.db');
+
+db.exec(`
+    CREATE TABLE IF NOT EXISTS games (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        platform TEXT NOT NULL,
+        status TEXT,
+        rating REAL,
+        genre TEXT NOT NULL
+    )
+`);
+
+export default db;
