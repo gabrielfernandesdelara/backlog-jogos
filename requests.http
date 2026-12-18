@@ -72,3 +72,15 @@ Content-Type: application/json
 
 ### Delete game id 4
 DELETE {{baseUrl}}/games/4
+
+### Register without password
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{ "email": "five@teste.com" }
+
+### Register
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{ "email": "five@teste.com", "password": "123456" }
