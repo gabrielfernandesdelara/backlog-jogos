@@ -6,8 +6,7 @@
 Projeto de estudo de back-end com Node.js e Express, construído passo a passo.</p>
 
 <p>
-  <img src="https://img.shields.io/badge/status-em%20desenvolvimento-yellow?style=for-the-badge" alt="Status" />
-  <img src="https://img.shields.io/github/last-commit/gabrielfernandesdelara/backlog-jogos?style=for-the-badge&label=%C3%BAltimo%20commit" alt="Último commit" />
+  <img src="https://img.shields.io/badge/status-conclu%C3%ADdo-brightgreen?style=for-the-badge" alt="Status" />
 </p>
 
 </div>
@@ -30,7 +29,7 @@ Projeto de estudo de back-end com Node.js e Express, construído passo a passo.<
 
 Projeto que estou fazendo para estudar back-end com Node.js. É a minha primeira API: já trabalho com HTML, CSS e JavaScript no front-end e quis aprender como funciona o outro lado.
 
-A ideia é uma API simples para guardar os jogos que quero jogar, que estou jogando e que já zerei, com plataforma e nota. Vou construindo aos poucos e o andamento fica no [Roadmap](#roadmap).
+A ideia é uma API simples para guardar os jogos que quero jogar, que estou jogando e que já zerei, com plataforma e nota. Projeto está finalizado com todos os passos que foram feitos no [Roadmap](#roadmap).
 
 ## Tecnologias
 
