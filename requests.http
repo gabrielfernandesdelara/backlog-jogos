@@ -1,77 +1,8 @@
 @baseUrl = http://localhost:3001
+@token = {{login.response.body.token}}
 
-### Games JSON API list
-GET {{baseUrl}}/games
-
-### Game ID JSON API
-GET {{baseUrl}}/games/2
-
-### Game ID JSON API with invalid ID
-GET {{baseUrl}}/games/abc
-
-### Game add
-POST {{baseUrl}}/games
-Content-Type: application/json
-
-{ "name": "Hollow Knight", "platform": "PC", "genre": "metroidvania" }
-### Game update
-PATCH {{baseUrl}}/games/2
-Content-Type: application/json
-
-{ "status": "finished" }
-### Game delete
-DELETE {{baseUrl}}/games/2
-
-### Update with invalid id
-PATCH {{baseUrl}}/games/abc
-Content-Type: application/json
-
-{ "status": "playing" }
-
-### Delete with invalid id
-DELETE {{baseUrl}}/games/abc
-
-### Create without name
-POST {{baseUrl}}/games
-Content-Type: application/json
-
-{ "platform": "PC" }
-
-### Create with invalid status
-POST {{baseUrl}}/games
-Content-Type: application/json
-
-{ "name": "Celeste", "status": "banana" }
-
-### Update with invalid status
-PATCH {{baseUrl}}/games/2
-Content-Type: application/json
-
-{ "status": "banana" }
-
-### Update trying to change the id
-PATCH {{baseUrl}}/games/2
-Content-Type: application/json
-
-{ "id": 99 }
-
-### List by status
-GET {{baseUrl}}/games?status=playing
-
-### List by another status
-GET {{baseUrl}}/games?status=to-play
-
-### Exemplo
-GET {{baseUrl}}/livros
-
-### Update with empty platform
-PATCH {{baseUrl}}/games/2
-Content-Type: application/json
-
-{ "platform": "" }
-
-### Delete game id 4
-DELETE {{baseUrl}}/games/4
+# -----------------------------------------------------
+# Auth (rode o "Login" primeiro: os testes de games usam o token dele)
 
 ### Register without password
 POST {{baseUrl}}/auth/register
@@ -86,6 +17,7 @@ Content-Type: application/json
 { "email": "adm@teste.com", "password": "123456" }
 
 ### Login
+# @name login
 POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
@@ -97,6 +29,112 @@ Content-Type: application/json
 
 { "email": "adm@teste.com", "password": "12345678" }
 
-### List games with token
+### Login with unknown email
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{ "email": "ninguem@teste.com", "password": "123456" }
+
+# -------------------------------------
+# Games sem token / com token inválido
+
+### List games without token
 GET {{baseUrl}}/games
-Authorization: Bearer cole-o-token-aqui
+
+### List games with invalid token
+GET {{baseUrl}}/games
+Authorization: Bearer token-falso
+
+# -----------------------------------
+# Games (precisam do token do Login)
+
+### Games JSON API list
+GET {{baseUrl}}/games
+Authorization: Bearer {{token}}
+
+### Game ID JSON API
+GET {{baseUrl}}/games/2
+Authorization: Bearer {{token}}
+
+### Game ID JSON API with invalid ID
+GET {{baseUrl}}/games/abc
+Authorization: Bearer {{token}}
+
+### Game add
+POST {{baseUrl}}/games
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "name": "Hollow Knight", "platform": "PC", "genre": "metroidvania" }
+
+### Game update
+PATCH {{baseUrl}}/games/2
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "status": "finished" }
+
+### Game delete
+DELETE {{baseUrl}}/games/2
+Authorization: Bearer {{token}}
+
+### Update with invalid id
+PATCH {{baseUrl}}/games/abc
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "status": "playing" }
+
+### Delete with invalid id
+DELETE {{baseUrl}}/games/abc
+Authorization: Bearer {{token}}
+
+### Create without name
+POST {{baseUrl}}/games
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "platform": "PC" }
+
+### Create with invalid status
+POST {{baseUrl}}/games
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "name": "Celeste", "status": "banana" }
+
+### Update with invalid status
+PATCH {{baseUrl}}/games/2
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "status": "banana" }
+
+### Update trying to change the id
+PATCH {{baseUrl}}/games/2
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "id": 99 }
+
+### Update with empty platform
+PATCH {{baseUrl}}/games/2
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "platform": "" }
+
+### List by status
+GET {{baseUrl}}/games?status=playing
+Authorization: Bearer {{token}}
+
+### List by another status
+GET {{baseUrl}}/games?status=to-play
+Authorization: Bearer {{token}}
+
+### Delete game id 4
+DELETE {{baseUrl}}/games/4
+Authorization: Bearer {{token}}
+
+### Other (rota que não existe: 404)
+GET {{baseUrl}}/abc
