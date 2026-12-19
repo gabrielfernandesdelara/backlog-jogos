@@ -45,6 +45,8 @@ A ideia é uma API simples para guardar os jogos que quero jogar, que estou joga
 | Node.js | Ambiente que executa o JavaScript no servidor |
 | Express 5 | Framework para o servidor HTTP e as rotas da API |
 | SQLite (`node:sqlite`) | Banco de dados em arquivo, usando o módulo nativo do Node (sem instalar pacote) |
+| bcryptjs | Gera o hash das senhas antes de salvar no banco |
+| jsonwebtoken | Cria e confere os tokens JWT do login |
 
 ## Como rodar localmente
 
@@ -68,17 +70,21 @@ npm run dev
 ```
 Na primeira vez que o servidor roda, o arquivo `backlog.db` é criado sozinho na raiz do projeto, com a tabela `games` vazia. Para ter jogos, cadastre pelo `POST /games` (tem exemplos no `requests.http`).
 
+As rotas de `/games` precisam de login. Cadastre um usuário em `POST /auth/register`, faça login em `POST /auth/login` e envie o token recebido no cabeçalho `Authorization: Bearer <token>`. No `requests.http`, basta rodar o "Login" primeiro.
+
 ## Estrutura de pastas
 
 ```
 backlog-jogos/
 ├── src/
 │   ├── index.js        # Ponto de entrada da aplicação
-│   ├── database.js     # Conexão com o SQLite e criação da tabela games
+│   ├── database.js     # Conexão com o SQLite e criação da tabela games e users
 │   ├── middlewares/
-│   │   └── logger.js   # Middleware que mostra cada requisição no terminal
+│   │   ├── logger.js   # Middleware que mostra cada requisição no terminal
+│   │   └── auth.js     # Middleware que confere o token JWT
 │   └── routes/
-│       └── games.js    # Rotas do CRUD de jogos
+│       ├── auth.js     # Rotas de cadastro e login
+│       └── games.js    # Rotas do CRUD de jogos (precisam de token)
 ├── requests.http       # Requisições para testar a API (REST Client)            
 ├── package.json        # Dados do projeto, scripts e dependências
 ├── package-lock.json   # Versões exatas das dependências instaladas
@@ -97,7 +103,7 @@ backlog-jogos/
 - [x] Middleware próprio de log das requisições
 - [x] Variáveis de ambiente com `.env`
 - [x] Persistência em banco SQLite
-- [ ] Cadastro e login com senha criptografada e JWT
+- [x] Cadastro e login com senha criptografada e JWT
 
 ## Autor
 
