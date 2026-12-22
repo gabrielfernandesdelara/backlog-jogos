@@ -138,3 +138,10 @@ Authorization: Bearer {{token}}
 
 ### Other (rota que não existe: 404)
 GET {{baseUrl}}/abc
+
+### Update with unknown field
+PATCH {{baseUrl}}/games/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "dificuldade": "alta" }

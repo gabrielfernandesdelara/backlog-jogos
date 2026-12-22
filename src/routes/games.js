@@ -92,7 +92,8 @@ router.patch('/:id', (req, res) => {
   const { id, ...others } = req.body;
   const update = { ...gameFind, ...others };
   db.prepare('UPDATE games SET name = ?, platform = ?, status = ?, rating = ?, genre = ? WHERE id = ?').run(update.name, update.platform, update.status, update.rating, update.genre, gameId);
-  res.json(update);
+  const updateSave = db.prepare('SELECT * FROM games WHERE id = ?').get(gameId);
+  res.json(updateSave);
 });
 
 // DELETE /games/:id
