@@ -85,8 +85,8 @@ Content-Type: application/json
 
 { "status": "playing" }
 
-### Delete with invalid id
-DELETE {{baseUrl}}/games/abc
+### Delete with number and letters
+DELETE {{baseUrl}}/games/1abc
 Authorization: Bearer {{token}}
 
 ### Create without name
