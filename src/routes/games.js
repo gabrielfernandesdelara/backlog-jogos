@@ -22,7 +22,7 @@ router.get('/', (req, res) => {
 // Retorna 400 se receber letras em vez de número
 router.get('/:id', (req, res) => {
   const gameId = parseInt(req.params.id);
-  if (Number.isNaN(gameId)){
+  if (!/^[0-9]+$/.test(req.params.id)){
     return res.status(400).json({error: 'Invalid ID'});
   }
   // Procura o ID em games no db e compara com o gameID
@@ -67,7 +67,7 @@ router.post('/', (req, res) => {
 // Retorna 200 quando o jogo é atualizado
 router.patch('/:id', (req, res) => {
   const gameId = parseInt(req.params.id);
-  if (Number.isNaN(gameId)){
+  if (!/^[0-9]+$/.test(req.params.id)){
     return res.status(400).json({error: 'Invalid ID'});
   }
   // Retorna 400 se o status veio no corpo é diferente de undefined e não está na lista de status
@@ -92,7 +92,8 @@ router.patch('/:id', (req, res) => {
   const { id, ...others } = req.body;
   const update = { ...gameFind, ...others };
   db.prepare('UPDATE games SET name = ?, platform = ?, status = ?, rating = ?, genre = ? WHERE id = ?').run(update.name, update.platform, update.status, update.rating, update.genre, gameId);
-  res.json(update);
+  const updateSave = db.prepare('SELECT * FROM games WHERE id = ?').get(gameId);
+  res.json(updateSave);
 });
 
 // DELETE /games/:id
@@ -102,7 +103,7 @@ router.patch('/:id', (req, res) => {
 // Retorna 204 sem corpo quando o jogo é deletado
 router.delete('/:id', (req, res) => {
   const gameId = parseInt(req.params.id);
-  if (Number.isNaN(gameId)){
+  if (!/^[0-9]+$/.test(req.params.id)){
     return res.status(400).json({error: 'Invalid ID'});
   }
   // Procura o ID em games do db e compara com o gameID
